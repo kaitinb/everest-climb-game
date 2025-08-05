@@ -1,46 +1,141 @@
-# Getting Started with Create React App
+# 🏔️ Everest Climb Game
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A push-your-luck style digital card game where players attempt to climb Mount Everest by flipping progress and hazard cards. The goal is to reach the summit (29,000 ft) by drawing cards from zone-specific decks.
 
-## Available Scripts
+## 🎮 Game Overview
 
-In the project directory, you can run:
+- **Zone-Based Decks**: Unique card decks per elevation zone with different hazards and progress values
+- **Push-Your-Luck Mechanic**: Draw cards to climb higher. Duplicate progress cards or certain hazards bust your turn
+- **Summit Shield**: Acts as a one-time wildcard to prevent a bust from a duplicate card (used once per turn)
+- **Checkpoint System**: Players bank progress at elevation-based camps. Busting drops them to the start of the zone
+- **Victory Condition**: First to bank 29,000 ft wins
 
-### `npm start`
+## 🏔️ Mountain Zones
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+| Zone Name | Elevation Range | Deck Traits |
+|-----------|----------------|-------------|
+| Base Camp | 17,500 – 20,000 ft | Large progress cards, low risk |
+| Icefall | 20,000 – 22,000 ft | Mid progress cards, mild hazards |
+| Western Cwm | 22,000 – 24,000 ft | Balanced mix, events start triggering |
+| Lhotse Face | 24,000 – 26,000 ft | Small progress cards, more risk |
+| Death Zone | 26,000 – 29,000 ft | High hazard cards, rare big progress |
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+## 🎯 Checkpoints (Auto Bank)
 
-### `npm test`
+- **Base Camp**: 17,500 ft
+- **Camp 1**: 20,000 ft
+- **Camp 2**: 22,000 ft
+- **Camp 3**: 24,000 ft
+- **Camp 4**: 26,000 ft
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## 🚀 Getting Started
 
-### `npm run build`
+### Prerequisites
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+- Node.js (v14 or higher)
+- npm or yarn
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### Installation
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+1. Clone the repository:
+```bash
+git clone <repository-url>
+cd everest-climb-game
+```
 
-### `npm run eject`
+2. Install dependencies:
+```bash
+npm install
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+3. Start the development server:
+```bash
+npm start
+```
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+4. Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+## 🎮 How to Play
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+1. **Start Turn**: Click "Start Turn" to begin your climbing attempt
+2. **Draw Cards**: Click "Draw Card" to flip a card and gain elevation
+3. **Push Your Luck**: Continue drawing cards to climb higher, but beware of busts!
+4. **End Turn**: Click "End Turn" to bank your progress at your current elevation
+5. **Summit Shield**: Use your Summit Shield to prevent a duplicate progress card bust
+6. **Win**: Be the first player to reach 29,000 ft!
 
-## Learn More
+### Bust Conditions
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+- **Duplicate Progress Cards**: Drawing the same progress card twice in one turn
+- **Bust Hazards**: Certain hazard cards cause immediate busts
+- **Fall Hazards**: Some hazards cause you to fall back to zone start
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## 🛠️ Technology Stack
+
+- **React 18** with TypeScript
+- **Zustand** for state management
+- **Framer Motion** for animations
+- **Tailwind CSS** for styling
+- **Vite** for build tooling
+
+## 📁 Project Structure
+
+```
+everest-climb-game/
+├── src/
+│   ├── components/     # UI components (Card, Mountain, HUD)
+│   ├── screens/        # Game screens (GameScreen)
+│   ├── store/          # Game state management (gameStore)
+│   ├── data/           # Card types and deck configurations
+│   ├── utils/          # Game logic utilities
+│   └── App.tsx         # Main application component
+├── public/             # Static assets
+└── README.md           # This file
+```
+
+## 🎨 Features
+
+- **Visual Mountain**: Interactive mountain visualization with zones and checkpoints
+- **Animated Cards**: Smooth card flip animations with Framer Motion
+- **Player Markers**: Visual representation of player positions on the mountain
+- **Responsive Design**: Mobile-first design that works on all devices
+- **Real-time Updates**: Live game state updates with Zustand
+- **Bust Detection**: Automatic bust detection and handling
+- **Checkpoint Banking**: Automatic progress banking at checkpoints
+
+## 🧪 Testing
+
+Run the test suite:
+```bash
+npm test
+```
+
+## 📦 Build
+
+Build the project for production:
+```bash
+npm run build
+```
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Add tests if applicable
+5. Submit a pull request
+
+## 📄 License
+
+This project is licensed under the MIT License.
+
+## 🎯 Future Enhancements
+
+- [ ] Multiplayer support
+- [ ] AI players
+- [ ] Power-ups and special abilities
+- [ ] Mobile app version
+- [ ] Sound effects and music
+- [ ] Leaderboards
+- [ ] Custom card decks
+- [ ] Tournament mode
